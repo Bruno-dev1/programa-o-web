@@ -1,0 +1,85 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f0f0;
+    padding: 10px;
+}
+
+/* Container com clearfix para conter os floats */
+.container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Classe compartilhada por todas as divs */
+.caixa {
+    float: left;
+    border: 1px solid red;
+    margin: 5px;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #333;
+    text-align: center;
+    line-height: normal;
+    padding: 4px;
+}
+
+/* =============================================
+   Dimensões individuais de cada div por ID
+   ============================================= */
+
+/* Linha 1 — três divs de tamanhos variados lado a lado */
+#div1 {
+    width: 150px;
+    height: 80px;
+}
+
+#div2 {
+    width: 220px;
+    height: 80px;
+}
+
+#div3 {
+    width: 100px;
+    height: 80px;
+}
+
+/* Linha 2 — duas divs médias e uma menor */
+#div4 {
+    width: 180px;
+    height: 100px;
+}
+
+#div5 {
+    width: 130px;
+    height: 100px;
+}
+
+#div6 {
+    width: 160px;
+    height: 100px;
+}
+
+/* Linha 3 — uma div estreita no meio */
+#div7 {
+    width: 100px;
+    height: 60px;
+}
+
+/* Linha 4 (inferior) — uma div grande à esquerda e outra grande à direita */
+#div8 {
+    width: 220px;
+    height: 150px;
+}
+
+#div9 {
+    width: 220px;
+    height: 150px;
+}

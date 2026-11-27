@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../img/dogtech.png">
+    <link rel="stylesheet" href="../style/estilos.css">
+    <title>Exercício 4 — Lista de Palavras-chave</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .ex-header {
+            text-align: center;
+            padding: 35px 20px;
+            background: #0f172a;
+            border-bottom: 2px solid #38bdf8;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .ex-header h2 {
+            color: #7dd3fc;
+            font-size: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .ex-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 20px;
+            background: #172033;
+        }
+
+        .ex-nav a {
+            text-decoration: none;
+        }
+
+        .ex-nav button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.25);
+            margin: 0;
+            display: inline-block;
+        }
+
+        .ex-nav button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+        }
+
+        .ex-nav button.ativo {
+            background: linear-gradient(135deg, #0369a1, #0ea5e9);
+            box-shadow: 0 0 0 2px #38bdf8;
+        }
+
+        .conteudo-ex {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .card-ex {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 45px 50px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-ex {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-ex h1 {
+            color: #38bdf8;
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        .card-ex p.descricao {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        /* Área de input + botão */
+        .input-grupo {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        #inPalavra {
+            flex: 1;
+            padding: 12px 16px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #inPalavra:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        #inPalavra.erro {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        #btnAdicionar {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            margin: 0;
+            display: inline-block;
+        }
+
+        #btnAdicionar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+        }
+
+        /* Mensagem de erro do campo vazio */
+        #msgErro {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: -20px;
+            margin-bottom: 18px;
+            min-height: 20px;
+            display: none;
+        }
+
+        /* Contador */
+        .contador {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .contador span {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        /* Lista */
+        #listaPalavras {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #listaPalavras li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            animation: slideIn 0.25s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        #listaPalavras li:hover {
+            background: #263449;
+            transform: translateX(4px);
+        }
+
+        .texto-palavra {
+            flex: 1;
+        }
+
+        .btn-remover {
+            background: transparent;
+            border: 1px solid #ef4444;
+            border-radius: 6px;
+            color: #ef4444;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            cursor: pointer;
+            margin: 0;
+            box-shadow: none;
+            transition: all 0.2s ease;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-remover:hover {
+            background: #ef4444;
+            color: white;
+            transform: none;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Estado vazio */
+        .lista-vazia {
+            text-align: center;
+            padding: 30px 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .card-ex {
+                padding: 30px 22px;
+            }
+
+            .ex-nav button {
+                padding: 9px 16px;
+                font-size: 0.85rem;
+            }
+
+            .input-grupo {
+                flex-direction: column;
+            }
+
+            #btnAdicionar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ex-header">
+        <h2>
+            Discente: Bruno Nascimento Santiago <br>
+            Matricula: 20260022286
+        </h2>
+    </header>
+
+    <nav class="ex-nav">
+        <a href="../index.html"><button>Início</button></a>
+        <a href="curriculo.html"><button>Exercício 1</button></a>
+        <a href="ex3.html"><button>Exercício 2</button></a>
+        <a href="ex4.html"><button class="ativo">Exercício 3</button></a>
+        <a href="ex5.html"><button>Exercício 4</button></a>
+    </nav>
+
+    <div class="conteudo-ex">
+        <div class="card-ex">
+            <span class="badge-ex">Exercício 4</span>
+            <h1>Palavras-chave</h1>
+            <p class="descricao">Adicione palavras à lista e remova individualmente com o botão X.</p>
+
+            <div class="input-grupo">
+                <input type="text" id="inPalavra" placeholder="Digite uma palavra-chave..." autocomplete="off">
+                <button id="btnAdicionar">+ Adicionar</button>
+            </div>
+
+            <p id="msgErro">Por favor, insira uma palavra antes de adicionar.</p>
+
+            <p class="contador">Total: <span id="total">0</span> palavra(s)</p>
+
+            <ul id="listaPalavras">
+                <li class="lista-vazia" id="listaVazia">Nenhuma palavra adicionada ainda.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Doguinho. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/ex4.js"></script>
+</body>
+</html>
