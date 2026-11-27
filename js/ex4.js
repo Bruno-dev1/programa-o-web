@@ -2,14 +2,18 @@
 //  Exercício 4 — Lista Dinâmica de Palavras-chave
 // =============================================
 
-const inPalavra    = document.getElementById('inPalavra');
-const btnAdicionar = document.getElementById('btnAdicionar');
+const inPalavra     = document.getElementById('inPalavra');
+const btnAdicionar  = document.getElementById('btnAdicionar');
 const listaPalavras = document.getElementById('listaPalavras');
-const msgErro      = document.getElementById('msgErro');
-const totalEl      = document.getElementById('total');
-const listaVazia   = document.getElementById('listaVazia');
+const msgErro       = document.getElementById('msgErro');
+const totalEl       = document.getElementById('total');
 
 let total = 0;
+
+// Retorna o li de placeholder caso ele ainda exista na lista
+function getPlaceholder() {
+    return listaPalavras.querySelector('.lista-vazia');
+}
 
 function atualizarContador() {
     totalEl.textContent = total;
@@ -28,7 +32,6 @@ function esconderErro() {
 function adicionarPalavra() {
     const valor = inPalavra.value.trim();
 
-    // Impede palavras em branco
     if (valor === '') {
         mostrarErro();
         inPalavra.focus();
@@ -37,12 +40,11 @@ function adicionarPalavra() {
 
     esconderErro();
 
-    // Remove o placeholder de lista vazia se for a primeira palavra
-    if (listaVazia && listaVazia.parentNode) {
-        listaVazia.remove();
-    }
+    // Remove o placeholder se existir
+    const placeholder = getPlaceholder();
+    if (placeholder) placeholder.remove();
 
-    // Cria o item da lista
+    // Cria o item
     const li = document.createElement('li');
 
     const textoEl = document.createElement('span');
@@ -54,16 +56,14 @@ function adicionarPalavra() {
     btnRemover.textContent = 'X';
     btnRemover.title = 'Remover "' + valor + '"';
 
-    // Cada botão X remove apenas o seu próprio item
     btnRemover.addEventListener('click', () => {
         li.remove();
         total--;
         atualizarContador();
 
-        // Exibe placeholder se a lista ficou vazia
-        if (total === 0) {
+        // Exibe placeholder somente quando a lista realmente estiver vazia
+        if (listaPalavras.children.length === 0) {
             const novoVazio = document.createElement('li');
-            novoVazio.id = 'listaVazia';
             novoVazio.classList.add('lista-vazia');
             novoVazio.textContent = 'Nenhuma palavra adicionada ainda.';
             listaPalavras.appendChild(novoVazio);
@@ -77,24 +77,16 @@ function adicionarPalavra() {
     total++;
     atualizarContador();
 
-    // Limpa o campo e recoloca foco
     inPalavra.value = '';
     inPalavra.focus();
 }
 
-// Adicionar pelo botão
 btnAdicionar.addEventListener('click', adicionarPalavra);
 
-// Adicionar pressionando Enter
 inPalavra.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-        adicionarPalavra();
-    }
+    if (e.key === 'Enter') adicionarPalavra();
 });
 
-// Remove erro assim que o usuário começa a digitar
 inPalavra.addEventListener('input', () => {
-    if (inPalavra.value.trim() !== '') {
-        esconderErro();
-    }
+    if (inPalavra.value.trim() !== '') esconderErro();
 });
